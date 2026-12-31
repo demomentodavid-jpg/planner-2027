@@ -1,8 +1,9 @@
 import {app,$,render,commit,applyTheme} from './app.js';
 import {read} from './store.js';import {blank,normalize} from './state.js';import {applyRec} from './logic.js';import {today,esc} from './util.js';
 import './views/today.js';import './views/calendar.js';import {tick,beep} from './views/study.js';import {restTick} from './views/gym.js';import './views/money.js';import './views/settings.js';
-let last=today();
-const busy=()=>$('dialog[open]')||document.activeElement?.matches('input,textarea')||$('.bl.drag');
+import {initSelects,menuOpen} from './select.js';
+initSelects();let last=today();
+const busy=()=>menuOpen()||$('dialog[open]')||document.activeElement?.matches('input,textarea')||$('.bl.drag');
 function wake(){
   if(!app.S)return;const t=today();if(applyRec(app.S.money,t))commit();
   if(t!==last){if(app.cur===last)app.cur=t;if(app.gm===last.slice(0,7))app.gm=t.slice(0,7);if(app.mm===last.slice(0,7))app.mm=t.slice(0,7);last=t}
