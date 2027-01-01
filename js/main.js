@@ -2,7 +2,9 @@ import {app,$,render,commit,applyTheme} from './app.js';
 import {read} from './store.js';import {blank,normalize} from './state.js';import {applyAuto} from './logic.js';import {today,esc} from './util.js';
 import './views/today.js';import './views/calendar.js';import {tick,beep} from './views/study.js';import {restTick} from './views/gym.js';import './views/money.js';import './views/settings.js';
 import {initSelects,menuOpen} from './select.js';
-initSelects();let last=today();
+initSelects();
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.dataset.kb=''},true);addEventListener('pointerdown',()=>{delete document.documentElement.dataset.kb},true);
+let last=today();
 const busy=()=>menuOpen()||$('dialog[open]')||document.activeElement?.matches('input,textarea')||$('.bl.drag');
 function wake(){
   if(!app.S)return;const t=today();if(applyAuto(app.S.money,t))commit();

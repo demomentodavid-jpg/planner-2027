@@ -85,7 +85,7 @@ function prog(){
   for(let i=0;i<W*7;i++){const d=addD(a,i),m=dm[d]||0;h+=`<i style="--p:${d>t||!m?0:Math.min(100,25+m/3)}%"${d>t?' hidden':''} title="${fmtS(d)}: ${m} min"></i>`}
   for(let i=0;i<=dow(t);i++){wk+=dm[addD(ws,i)]||0;pw+=dm[addD(ws,i-7)]||0}
   const k=L.studyStreak(dm,t),mx=Math.max(1,...S.subjects.map(s=>L.subjStats(S,s.id,t,0).min));
-  return `<div class="g"><section class="card g" style="gap:14px"><h2>Constancia</h2><div class="heat" role="img" aria-label="Minutos estudiados cada día en las últimas ${W} semanas">${h}</div><p class="mut sm">Últimas ${W} semanas. Más color, más minutos.</p></section>
+  return `<div class="g"><section class="card g" style="gap:14px"><h2>Constancia</h2><div class="heat" role="img" aria-label="Minutos estudiados cada día en las últimas ${W} semanas">${[...'LMXJVSD'].map(x=>`<b>${x}</b>`).join('')}${h}</div><p class="mut sm">Últimas ${W} semanas. Más color, más minutos.</p></section>
    <div class="g2"><section class="card"><p class="mut sm">Esta semana</p><p class="big num" style="font-size:24px">${hrs(wk)}</p><p class="mut xs">${pw?`${hrs(pw)} la anterior a estas alturas`:'Sin datos de la anterior'}</p></section><section class="card"><p class="mut sm">Racha</p><p class="big num" style="font-size:24px">${k} ${k===1?'día':'días'}</p></section></div>
    <section class="card g" style="gap:14px"><h2>Tiempo por asignatura</h2>${S.subjects.map(s=>{const m=L.subjStats(S,s.id,t,0).min;return `<div class="g" style="gap:5px"><p class="row sm"><span>${esc(s.name)}</span><b class="nw">${hrs(m)}</b></p>${bar(m/mx,s.color)}</div>`}).join('')||'<p class="mut sm">Añade asignaturas para verlo.</p>'}</section></div>`;
 }
