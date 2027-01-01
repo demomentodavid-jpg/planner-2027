@@ -143,3 +143,4 @@ dialog form,dialog .g{gap:14px}dialog h2{font-size:22px;outline:none}
 .menu button+button{margin-top:2px}
 .menu button:hover,.menu button:focus-visible{background:color-mix(in srgb,var(--ink) 10%,transparent);outline:none}
 .menu [aria-selected=true],.menu [aria-selected=true]:hover,.menu [aria-selected=true]:focus-visible{background:var(--hero);color:var(--hero-ink);font-weight:600}
+#sheet-t:focus-visible{outline:none}

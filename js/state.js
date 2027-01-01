@@ -20,7 +20,7 @@ export function blank(){
       R('Pierna',[2],[]),
       R('Brazo',[3],['Extensión de tríceps con barra en V','Extensión katana','Extensión unilateral cruzada en polea (brazo izquierdo)','Extensión unilateral cruzada en polea (brazo derecho)','Elevaciones laterales en máquina','Press militar en máquina','Curl martillo en polea','Curl predicador en máquina']),
       R('Pecho y espalda',[4],['Press superior en Smith','Jalón al pecho con agarre abierto','Press plano en Smith','Remo abierto en máquina','Aperturas en pec deck','Pullover en polea'])]},
-    money:{tx:[],accs:[a,b,c],rec:null,acc:'',period:'month'}};
+    money:{tx:[],accs:[a,b,c],rec:null,fix:[],acc:'',period:'month'}};
 }
 
 /* Comprueba un estado leído de un archivo y lo reconstruye campo a campo.
@@ -62,7 +62,8 @@ export function normalize(x){
       draft:g.draft==null?null:{date:date(g.draft.date,'borrador'),rid:str(g.draft.rid,'borrador',80),name:str(g.draft.name,'borrador',40),ex:arr(g.draft.ex,'borrador').map(e=>({n:str(e.n,'borrador',120),sets:arr(e.sets,'borrador').map(s=>({w:str(s.w,'borrador',10),r:str(s.r,'borrador',10),i:str(s.i,'borrador',10)}))}))}},
     money:{accs,acc:M.acc?acc(M.acc):'',period:one(M.period,['week','month','prev','all'],'periodo'),
       tx:arr(M.tx,'movimientos').map(t=>{const o={id:id(t.id,'movimiento'),type:one(t.type,['g','i','t'],'movimiento'),amount:n(t.amount,'importe',0.01),cat:str(t.cat,'categoría',40),acc:acc(t.acc),note:str(t.note,'nota',60),date:date(t.date,'movimiento'),time:time(t.time,'movimiento')};if(o.type==='t')o.to=acc(t.to);return o}),
-      rec:M.rec==null?null:{on:!!M.rec.on,from:acc(M.rec.from),to:acc(M.rec.to),amount:n(M.rec.amount,'traspaso mensual',0.01),start:ym(M.rec.start),done:arr(M.rec.done,'traspaso mensual').map(ym)}}};
+      rec:M.rec==null?null:{on:!!M.rec.on,from:acc(M.rec.from),to:acc(M.rec.to),amount:n(M.rec.amount,'traspaso mensual',0.01),start:ym(M.rec.start),done:arr(M.rec.done,'traspaso mensual').map(ym)},
+      fix:arr(M.fix??[],'gastos fijos').map(f=>({id:id(f.id,'gasto fijo'),name:str(f.name,'gasto fijo',40)||bad('gasto fijo'),amount:n(f.amount,'gasto fijo',0.01),cat:str(f.cat,'gasto fijo',40),acc:acc(f.acc),day:Number.isInteger(f.day)?n(f.day,'gasto fijo',1,31):bad('gasto fijo'),start:ym(f.start),done:arr(f.done,'gasto fijo').map(ym)}))}};
 }
 export const pack=S=>JSON.stringify({app:'planner-2027',saved:new Date().toISOString(),state:S});
 export function unpack(text){

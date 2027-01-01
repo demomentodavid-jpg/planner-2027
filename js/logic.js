@@ -148,6 +148,20 @@ export function applyRec(M,t){
   return n;
 }
 
+// Gastos fijos: cada uno se apunta el día que toca, una vez al mes. Si el mes es más corto, el último día.
+export const fixDate=(f,ym)=>{const[y,m]=ym.split('-').map(Number);return ym+'-'+pad(Math.min(f.day,new Date(y,m,0).getDate()))};
+const nextYm=ym=>{const[y,m]=ym.split('-').map(Number);return m>11?`${y+1}-01`:`${y}-${pad(m+1)}`};
+export function nextFix(f,t){let k=f.start>t.slice(0,7)?f.start:t.slice(0,7);while(f.done.includes(k)||fixDate(f,k)<t)k=nextYm(k);return fixDate(f,k)}
+// Un gasto nuevo empieza en su próximo día: si este mes ya pasó, el mes que viene.
+export const fixStart=(day,t)=>{const k=t.slice(0,7);return fixDate({day},k)<t?nextYm(k):k};
+export function applyFix(M,t){
+  let n=0;for(const f of M.fix||[])for(let k=f.start;k<=t.slice(0,7);k=nextYm(k)){
+    const date=fixDate(f,k);if(date>t||f.done.includes(k))continue;
+    f.done.push(k);n++;M.tx.push({id:uid(),type:'g',amount:f.amount,cat:f.cat,acc:f.acc,note:f.name,date,time:'09:00'})}
+  return n;
+}
+export const applyAuto=(M,t)=>applyRec(M,t)+applyFix(M,t);
+
 /* ---------- Hábitos ---------- */
 export const habitOn=(h,d)=>h.days.includes(dow(d));
 export function habitStreak(h,t){
